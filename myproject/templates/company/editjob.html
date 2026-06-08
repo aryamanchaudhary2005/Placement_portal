@@ -1,0 +1,21 @@
+{% extends 'base/layout.html' %}
+{% block title %}Edit Job{% endblock %}
+{% block body %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="card shadow border-0 p-4">
+    <h5 class="fw-bold mb-4">Edit: {{ j.title }}</h5>
+    <form method="POST">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Title</label><input type="text" name="title" value="{{ j.title }}" class="form-control" required></div>
+        <div class="col-md-6"><label class="form-label">Salary</label><input type="text" name="salary" value="{{ j.salary or '' }}" class="form-control"></div>
+        <div class="col-12"><label class="form-label">Description</label><textarea name="desc" class="form-control" rows="3">{{ j.desc or '' }}</textarea></div>
+        <div class="col-md-6"><label class="form-label">Min GPA</label><input type="number" name="mingpa" value="{{ j.mingpa }}" step="0.1" class="form-control"></div>
+        <div class="col-md-6"><label class="form-label">Departments</label><input type="text" name="depts" value="{{ j.depts or '' }}" class="form-control"></div>
+        <div class="col-md-6"><label class="form-label">Job Date</label><input type="date" name="jdate" value="{{ j.jdate }}" class="form-control"></div>
+        <div class="col-md-6"><label class="form-label">Deadline</label><input type="date" name="deadline" value="{{ j.deadline }}" class="form-control"></div>
+      </div>
+      <div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Save</button><a href="{{ url_for('comp.dashboard') }}" class="btn btn-outline-secondary">Cancel</a></div>
+    </form>
+  </div>
+</div></div>
+{% endblock %}

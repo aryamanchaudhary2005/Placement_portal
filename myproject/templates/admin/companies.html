@@ -1,0 +1,32 @@
+{% extends 'base/layout.html' %}
+{% block title %}Companies{% endblock %}
+{% block body %}
+<h4 class="fw-bold mb-3">Companies</h4>
+<form method="GET" class="d-flex gap-2 mb-4" style="max-width:400px">
+  <input type="text" name="q" value="{{ q }}" class="form-control" placeholder="Company name">
+  <button class="btn btn-success"><i class="bi bi-search"></i></button>
+  {% if q %}<a href="{{ url_for('adm.companies') }}" class="btn btn-outline-secondary">Clear</a>{% endif %}
+</form>
+<div class="card shadow-sm border-0"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead class="table-dark"><tr><th>ID</th><th>Company</th><th>Email</th><th>City</th><th>Status</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for r in data %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.c_data.cname if r.c_data else '-' }}</td><td>{{ r.email }}</td>
+      <td>{{ r.c_data.city if r.c_data else '-' }}</td>
+      <td><span class="badge rounded-pill {% if r.status=='approved' %}bg-success{% elif r.status=='pending' %}bg-warning text-dark{% elif r.status=='blocked' %}bg-secondary{% else %}bg-danger{% endif %}">{{ r.status }}</span></td>
+      <td>
+        <div class="d-flex gap-1 flex-wrap">
+          {% if r.status=='pending' %}<a href="{{ url_for('adm.company_action', uid=r.id, act='approve') }}" class="btn btn-success btn-sm">Approve</a><a href="{{ url_for('adm.company_action', uid=r.id, act='reject') }}" class="btn btn-danger btn-sm">Reject</a>{% endif %}
+          <a href="{{ url_for('adm.edit_company', uid=r.id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+          <a href="{{ url_for('adm.company_action', uid=r.id, act='block') }}" class="btn btn-outline-secondary btn-sm">Block</a>
+          <a href="{{ url_for('adm.company_action', uid=r.id, act='delete') }}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Sure?')">Delete</a>
+        </div>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="6" class="text-center text-muted py-4">Nothing found</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

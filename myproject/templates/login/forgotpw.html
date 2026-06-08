@@ -1,0 +1,22 @@
+{% extends 'base/layout.html' %}
+{% block title %}Forgot Password{% endblock %}
+{% block body %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card border-0 shadow p-4">
+      <div class="text-center mb-4">
+        <i class="bi bi-question-circle-fill display-3 text-warning"></i>
+        <h5 class="fw-bold mt-2">Forgot Password</h5>
+        <p class="text-muted small">Enter your email. Admin will reset your password.</p>
+      </div>
+      <form method="POST">
+        <div class="mb-3"><label class="form-label">Your Email</label><input type="email" name="email" class="form-control" required></div>
+        <div class="mb-3"><label class="form-label">Message to Admin <span class="text-muted small">(optional)</span></label><textarea name="msg" class="form-control" rows="3" placeholder="Please reset my password"></textarea></div>
+        <button class="btn btn-warning w-100 fw-semibold">Send Request</button>
+      </form>
+      <div class="alert alert-info mt-3 small mb-0"><i class="bi bi-info-circle me-1"></i>Admin will update your password. You can then login with the new one.</div>
+      <div class="text-center mt-3"><a href="{{ url_for('auth.home_page') }}" class="text-muted small">Back</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

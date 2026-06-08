@@ -1,0 +1,27 @@
+{% extends 'base/layout.html' %}
+{% block title %}Jobs{% endblock %}
+{% block body %}
+<h4 class="fw-bold mb-4">Open Jobs</h4>
+{% if openjobs %}
+<div class="row g-3">
+  {% for j in openjobs %}
+  <div class="col-md-6">
+    <div class="card shadow-sm border-0 h-100"><div class="card-body">
+      <div class="d-flex justify-content-between mb-1"><h5 class="fw-bold mb-0">{{ j.title }}</h5><span class="badge bg-success fs-6">{{ j.salary or 'NA' }}</span></div>
+      <h6 class="text-muted mb-3">{{ j.company.cname }}</h6>
+      <div class="row g-1 small mb-3">
+        <div class="col-6">Min GPA: <strong>{{ j.mingpa }}</strong></div>
+        <div class="col-6">Date: <strong>{{ j.jdate or 'TBD' }}</strong></div>
+        <div class="col-12">Deadline: <strong>{{ j.deadline or '-' }}</strong></div>
+        <div class="col-12">Depts: <strong>{{ j.depts or 'All' }}</strong></div>
+      </div>
+      {% if j.desc %}<p class="small text-muted mb-3">{{ j.desc[:140] }}{% if j.desc|length > 140 %}...{% endif %}</p>{% endif %}
+      {% if j.id in appset %}<button class="btn btn-secondary btn-sm w-100" disabled>Applied</button>
+      {% elif sd.gpa < j.mingpa %}<button class="btn btn-outline-danger btn-sm w-100" disabled>GPA too low</button>
+      {% else %}<form method="POST" action="{{ url_for('stu.apply_job', jid=j.id) }}"><button class="btn btn-primary btn-sm w-100">Apply</button></form>{% endif %}
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}<div class="alert alert-info">No jobs right now</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base/layout.html' %}
+{% block title %}Company Home{% endblock %}
+{% block body %}
+<div class="row">
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm border-0 h-100"><div class="card-body text-center p-4">
+      <i class="bi bi-building-fill display-3 text-success mb-2"></i>
+      <h5 class="fw-bold">{{ cd.cname }}</h5>
+      <p class="text-muted small mb-1">{{ current_user.email }}</p>
+      {% if cd.city %}<p class="text-muted small">{{ cd.city }}</p>{% endif %}
+      <div class="d-flex justify-content-around mt-3">
+        <div class="text-center"><div class="fw-bold fs-4 text-info">{{ myjobs|length }}</div><div class="text-muted small">Jobs</div></div>
+        <div class="text-center"><div class="fw-bold fs-4 text-warning">{{ total }}</div><div class="text-muted small">Applicants</div></div>
+      </div>
+      <a href="{{ url_for('comp.edit_profile') }}" class="btn btn-outline-primary btn-sm mt-3 w-100">Edit Profile</a>
+    </div></div>
+  </div>
+  <div class="col-md-8">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold mb-0">My Jobs</h5>
+      <a href="{{ url_for('comp.post_job') }}" class="btn btn-success btn-sm">Post Job</a>
+    </div>
+    {% for j in myjobs %}
+    <div class="card shadow-sm border-0 mb-3"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-start mb-2">
+        <div><h6 class="fw-bold mb-0">{{ j.title }}</h6><small class="text-muted">{{ j.salary or 'NA' }} - Deadline: {{ j.deadline or '-' }}</small></div>
+        <span class="badge rounded-pill {% if j.status=='approved' %}bg-success{% elif j.status=='pending' %}bg-warning text-dark{% elif j.status=='closed' %}bg-secondary{% else %}bg-danger{% endif %}">{{ j.status }}</span>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="{{ url_for('comp.applicants', jid=j.id) }}" class="btn btn-primary btn-sm">Applicants ({{ j.apps|length }})</a>
+        <a href="{{ url_for('comp.edit_job', jid=j.id) }}" class="btn btn-outline-primary btn-sm">Edit</a>
+        <a href="{{ url_for('comp.close_job', jid=j.id) }}" class="btn btn-outline-secondary btn-sm">Close</a>
+        <a href="{{ url_for('comp.delete_job', jid=j.id) }}" class="btn btn-outline-danger btn-sm" onclick="return confirm('Sure?')">Delete</a>
+      </div>
+    </div></div>
+    {% else %}<div class="alert alert-info">No jobs yet. <a href="{{ url_for('comp.post_job') }}">Post one</a></div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base/layout.html' %}
+{% block title %}Change Password{% endblock %}
+{% block body %}
+<div class="row justify-content-center mt-4"><div class="col-md-5">
+  <div class="card shadow border-0 p-4">
+    <div class="text-center mb-4"><i class="bi bi-shield-lock-fill display-4 text-danger"></i><h5 class="fw-bold mt-2">Change My Password</h5></div>
+    <form method="POST">
+      <div class="mb-3"><label class="form-label">Current Password</label><input type="password" name="oldpw" class="form-control" required></div>
+      <div class="mb-3"><label class="form-label">New Password</label><input type="password" name="newpw" class="form-control" required minlength="6"></div>
+      <div class="mb-3"><label class="form-label">Confirm New Password</label><input type="password" name="confirmpw" class="form-control" required></div>
+      <button class="btn btn-danger w-100">Update</button>
+    </form>
+    <div class="text-center mt-3"><a href="{{ url_for('adm.dashboard') }}" class="text-muted small">Back</a></div>
+  </div>
+</div></div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base/layout.html' %}
+{% block title %}Applicants{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">{{ j.title }}</h4>
+  <a href="{{ url_for('comp.dashboard') }}" class="btn btn-outline-secondary btn-sm">Back</a>
+</div>
+{% if apps %}
+<div class="card shadow-sm border-0"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead class="table-dark"><tr><th>ID</th><th>Name</th><th>Dept</th><th>GPA</th><th>Skills</th><th>CV</th><th>Applied</th><th>Result</th><th>Update</th></tr></thead>
+  <tbody>
+    {% for a in apps %}
+    <tr>
+      <td>{{ a.id }}</td><td>{{ a.student.name }}</td>
+      <td>{{ a.student.dept or '-' }}</td><td>{{ a.student.gpa }}</td>
+      <td><small>{{ a.student.skills or '-' }}</small></td>
+      <td>{% if a.student.resume %}<a href="{{ url_for('comp.get_cv', fname=a.student.resume) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-download"></i></a>{% else %}-{% endif %}</td>
+      <td>{{ a.when.strftime('%d %b %Y') }}</td>
+      <td><span class="badge rounded-pill {% if a.result=='selected' %}bg-success{% elif a.result=='shortlisted' %}bg-primary{% elif a.result=='rejected' %}bg-danger{% else %}bg-secondary{% endif %}">{{ a.result }}</span></td>
+      <td>
+        <form method="POST" action="{{ url_for('comp.update_app', aid=a.id) }}" class="d-flex gap-1">
+          <select name="result" class="form-select form-select-sm" style="width:120px">
+            <option value="applied" {% if a.result=='applied' %}selected{% endif %}>Applied</option>
+            <option value="shortlisted" {% if a.result=='shortlisted' %}selected{% endif %}>Shortlisted</option>
+            <option value="selected" {% if a.result=='selected' %}selected{% endif %}>Selected</option>
+            <option value="rejected" {% if a.result=='rejected' %}selected{% endif %}>Rejected</option>
+          </select>
+          <button class="btn btn-sm btn-success"><i class="bi bi-check"></i></button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% else %}<div class="alert alert-info">No applicants yet</div>{% endif %}
+{% endblock %}

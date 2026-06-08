@@ -1,0 +1,25 @@
+{% extends 'base/layout.html' %}
+{% block title %}Student Register{% endblock %}
+{% block body %}
+<div class="row justify-content-center mt-4">
+  <div class="col-lg-7">
+    <div class="card border-0 shadow p-4">
+      <div class="text-center mb-4"><i class="bi bi-person-plus-fill display-4 text-primary"></i><h5 class="fw-bold mt-2">Student Register</h5><p class="text-muted small">Admin will approve your account</p></div>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Name *</label><input type="text" name="name" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Email *</label><input type="email" name="email" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Password *</label><input type="password" name="password" class="form-control" required minlength="6"></div>
+          <div class="col-md-6"><label class="form-label">Phone</label><input type="text" name="phone" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Department</label><select name="dept" class="form-select"><option value="">Select</option><option>CSE</option><option>ECE</option><option>EEE</option><option>ME</option><option>CE</option><option>IT</option><option>Other</option></select></div>
+          <div class="col-md-6"><label class="form-label">GPA</label><input type="number" name="gpa" class="form-control" step="0.01" min="0" max="10"></div>
+          <div class="col-12"><label class="form-label">Skills</label><input type="text" name="skills" class="form-control" placeholder="Python, Java..."></div>
+          <div class="col-12"><label class="form-label">Resume</label><input type="file" name="resume" class="form-control" accept=".pdf,.doc,.docx"></div>
+        </div>
+        <button class="btn btn-primary w-100 mt-4">Register</button>
+      </form>
+      <p class="text-center mt-3 small">Have account? <a href="{{ url_for('auth.student_login') }}">Login</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

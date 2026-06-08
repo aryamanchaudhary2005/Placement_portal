@@ -1,0 +1,44 @@
+{% extends 'base/layout.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Admin Dashboard</h4>
+  <div class="d-flex gap-2">
+    <a href="{{ url_for('adm.pw_reqs') }}" class="btn btn-warning btn-sm position-relative">PW Requests{% if pw > 0 %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">{{ pw }}</span>{% endif %}</a>
+    <a href="{{ url_for('adm.new_admin') }}" class="btn btn-outline-danger btn-sm">New Admin</a>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm scard"><div class="card-body d-flex align-items-center gap-3"><div class="bg-primary-subtle rounded-3 p-3"><i class="bi bi-people-fill fs-2 text-primary"></i></div><div><div class="fs-2 fw-bold">{{ ts }}</div><div class="text-muted small">Students</div></div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm scard"><div class="card-body d-flex align-items-center gap-3"><div class="bg-success-subtle rounded-3 p-3"><i class="bi bi-building-fill fs-2 text-success"></i></div><div><div class="fs-2 fw-bold">{{ tc }}</div><div class="text-muted small">Companies</div></div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm scard"><div class="card-body d-flex align-items-center gap-3"><div class="bg-info-subtle rounded-3 p-3"><i class="bi bi-briefcase-fill fs-2 text-info"></i></div><div><div class="fs-2 fw-bold">{{ tj }}</div><div class="text-muted small">Jobs</div></div></div></div></div>
+  <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm scard"><div class="card-body d-flex align-items-center gap-3"><div class="bg-warning-subtle rounded-3 p-3"><i class="bi bi-file-earmark-text-fill fs-2 text-warning"></i></div><div><div class="fs-2 fw-bold">{{ ta }}</div><div class="text-muted small">Applications</div></div></div></div></div>
+</div>
+{% if pw > 0 %}
+<div class="alert alert-warning d-flex align-items-center gap-3 mb-3">
+  <i class="bi bi-key-fill fs-4"></i>
+  <div><strong>{{ pw }} password reset request{{ 's' if pw > 1 else '' }} pending</strong><a href="{{ url_for('adm.pw_reqs') }}" class="alert-link ms-2">Review now</a></div>
+</div>
+{% endif %}
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card border-warning border-2 shadow-sm h-100"><div class="card-body text-center py-4"><i class="bi bi-person-exclamation fs-1 text-warning"></i><div class="fs-3 fw-bold mt-2">{{ ps }}</div><div class="text-muted">Pending Students</div><a href="{{ url_for('adm.students') }}" class="btn btn-warning btn-sm mt-3">Review</a></div></div></div>
+  <div class="col-md-4"><div class="card border-warning border-2 shadow-sm h-100"><div class="card-body text-center py-4"><i class="bi bi-building-exclamation fs-1 text-warning"></i><div class="fs-3 fw-bold mt-2">{{ pc }}</div><div class="text-muted">Pending Companies</div><a href="{{ url_for('adm.companies') }}" class="btn btn-warning btn-sm mt-3">Review</a></div></div></div>
+  <div class="col-md-4"><div class="card border-info border-2 shadow-sm h-100"><div class="card-body text-center py-4"><i class="bi bi-briefcase fs-1 text-info"></i><div class="fs-3 fw-bold mt-2">{{ pj }}</div><div class="text-muted">Pending Jobs</div><a href="{{ url_for('adm.jobs') }}" class="btn btn-info btn-sm mt-3">Review</a></div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-md-6"><div class="card shadow-sm border-0 p-3"><h6 class="fw-bold mb-3">Applications Chart</h6><canvas id="ch" height="200"></canvas></div></div>
+  <div class="col-md-6"><div class="card shadow-sm border-0 p-3"><h6 class="fw-bold mb-3">Quick Links</h6><div class="list-group list-group-flush">
+    <a href="{{ url_for('adm.students') }}" class="list-group-item list-group-item-action rounded-2 mb-1">Manage Students</a>
+    <a href="{{ url_for('adm.companies') }}" class="list-group-item list-group-item-action rounded-2 mb-1">Manage Companies</a>
+    <a href="{{ url_for('adm.jobs') }}" class="list-group-item list-group-item-action rounded-2 mb-1">Manage Jobs</a>
+    <a href="{{ url_for('adm.all_apps') }}" class="list-group-item list-group-item-action rounded-2 mb-1">All Applications</a>
+    <a href="{{ url_for('adm.pw_reqs') }}" class="list-group-item list-group-item-action rounded-2 mb-1">Password Requests</a>
+    <a href="{{ url_for('adm.new_admin') }}" class="list-group-item list-group-item-action rounded-2">Create Admin</a>
+  </div></div></div>
+</div>
+{% endblock %}
+{% block pagejs %}
+<script>
+new Chart(document.getElementById('ch'),{type:'doughnut',data:{labels:['Applied','Shortlisted','Selected'],datasets:[{data:[{{ ta-shl-sel }},{{ shl }},{{ sel }}],backgroundColor:['#0d6efd','#ffc107','#198754'],borderWidth:2}]},options:{plugins:{legend:{position:'bottom'}}}});
+</script>
+{% endblock %}

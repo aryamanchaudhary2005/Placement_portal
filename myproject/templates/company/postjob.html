@@ -1,0 +1,22 @@
+{% extends 'base/layout.html' %}
+{% block title %}Post Job{% endblock %}
+{% block body %}
+<div class="row justify-content-center"><div class="col-lg-8">
+  <div class="card shadow border-0 p-4">
+    <h5 class="fw-bold mb-4">Post New Job</h5>
+    <form method="POST">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Job Title *</label><input type="text" name="title" class="form-control" required></div>
+        <div class="col-md-6"><label class="form-label">Salary</label><input type="text" name="salary" class="form-control" placeholder="e.g 6 LPA"></div>
+        <div class="col-12"><label class="form-label">Description</label><textarea name="desc" class="form-control" rows="3"></textarea></div>
+        <div class="col-md-6"><label class="form-label">Min GPA</label><input type="number" name="mingpa" class="form-control" step="0.1" min="0" max="10" value="6.0"></div>
+        <div class="col-md-6"><label class="form-label">Departments</label><input type="text" name="depts" class="form-control" placeholder="CSE ECE or All"></div>
+        <div class="col-md-6"><label class="form-label">Job Date</label><input type="date" name="jdate" class="form-control"></div>
+        <div class="col-md-6"><label class="form-label">Deadline</label><input type="date" name="deadline" class="form-control"></div>
+      </div>
+      <div class="mt-4 d-flex gap-2"><button class="btn btn-success">Submit</button><a href="{{ url_for('comp.dashboard') }}" class="btn btn-outline-secondary">Cancel</a></div>
+      <p class="text-muted small mt-2">Admin will approve before students can see this</p>
+    </form>
+  </div>
+</div></div>
+{% endblock %}

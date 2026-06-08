@@ -1,0 +1,21 @@
+{% extends 'base/layout.html' %}
+{% block title %}My Applications{% endblock %}
+{% block body %}
+<h4 class="fw-bold mb-4">My Applications</h4>
+{% if data %}
+<div class="card shadow-sm border-0"><div class="table-responsive">
+<table class="table table-hover align-middle mb-0">
+  <thead class="table-primary"><tr><th>ID</th><th>Job</th><th>Company</th><th>Salary</th><th>Applied</th><th>Result</th></tr></thead>
+  <tbody>
+    {% for a in data %}
+    <tr>
+      <td>{{ a.id }}</td><td>{{ a.job.title }}</td><td>{{ a.job.company.cname }}</td>
+      <td>{{ a.job.salary or '-' }}</td><td>{{ a.when.strftime('%d %b %Y') }}</td>
+      <td><span class="badge rounded-pill {% if a.result=='selected' %}bg-success{% elif a.result=='shortlisted' %}bg-primary{% elif a.result=='rejected' %}bg-danger{% else %}bg-secondary{% endif %}">{{ a.result }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% else %}<div class="alert alert-info">No applications. <a href="{{ url_for('stu.jobs') }}">Browse jobs</a></div>{% endif %}
+{% endblock %}
